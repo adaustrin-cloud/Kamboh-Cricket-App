@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#176b78"><meta name="description" content="Kamboh Cricket Tournament registration and tournament hub"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"><title>Kamboh Cricket Tournament</title>
+</head>
+<body>
+<div id="app">
+  <section class="welcome"><div class="brand"><img src="assets/logo.png" alt="Kamboh Cricket Tournament logo"><span>KAMBOH<br><small>CRICKET TOURNAMENT</small></span></div><div class="welcome-copy"><p class="eyebrow">WELCOME TO THE TOURNAMENT</p><h1>Together We Play.<br>Together We Win.</h1><p>Join the tournament, represent your team and be part of the game.</p></div><img class="team-photo" src="assets/team-photo.jpg" alt="Kamboh cricket team"><p class="welcome-foot">UNITY · TEAMWORK · CRICKET</p></section>
+  <main class="main">
+    <header class="topbar"><div><b>KAMBOH</b><span>CRICKET TOURNAMENT</span></div><button class="ghost" id="adminToggle">Admin</button></header>
+    <nav class="tabs" id="tabs"><button class="active" data-view="register">Register</button><button data-view="teams">Teams</button><button data-view="players">Players</button><button data-view="updates">Updates</button></nav>
+    <section class="view active" id="view-register"><div class="heading"><p class="eyebrow">PLAYER ENTRY</p><h2>Player Registration</h2><p>Fill in your details to apply for the tournament.</p></div><form id="registrationForm" class="form"><label>Full Name<input name="name" placeholder="Enter your full name" required></label><label>WhatsApp Number<input name="whatsapp" type="tel" placeholder="03XXXXXXXXX" pattern="[0-9+() -]{10,16}" required></label><div class="two"><label>Age<input name="age" type="number" min="10" max="70" placeholder="Your age" required></label><label>Playing Role<select name="role" required><option value="">Select role</option><option>Batsman</option><option>Bowler</option><option>All-Rounder</option><option>Wicket Keeper</option></select></label></div><label>Profile Picture<input name="photo" type="file" accept="image/*"></label><div class="captain-box"><div><b>Apply for Captain?</b><small>Choose Yes if you want to be considered as a team captain.</small></div><div class="choice"><label><input type="radio" name="captain" value="Yes"> Yes</label><label><input type="radio" name="captain" value="No" checked> No</label></div></div><button class="primary" type="submit">Submit Registration</button><p class="fine">Your registration will be reviewed by the tournament admin.</p></form><div id="registerMessage" class="message" aria-live="polite"></div></section>
+    <section class="view" id="view-teams"><div class="heading"><p class="eyebrow">SQUAD DIRECTORY</p><h2>Our Teams</h2><p>Explore tournament teams and their players.</p></div><div id="publicTeams" class="cards empty">Teams will appear here after the admin publishes them.</div></section>
+    <section class="view" id="view-players"><div class="heading"><p class="eyebrow">PLAYER DIRECTORY</p><h2>Approved Players</h2><p>Players approved by tournament admin.</p></div><div id="publicPlayers" class="cards empty">Approved players will appear here.</div></section>
+    <section class="view" id="view-updates"><div class="heading"><p class="eyebrow">LATEST NEWS</p><h2>Tournament Updates</h2><p>Announcements and posts from the admin.</p></div><div id="publicPosts" class="cards empty">No announcements published yet.</div></section>
+    <section class="view" id="view-admin"><div class="heading"><p class="eyebrow">CONTROL CENTER</p><h2>Admin Dashboard</h2><p>Manage registrations, captains, teams and announcements.</p></div><div class="stats" id="stats"></div><div class="admin-tabs"><button class="active" data-admin="applications">Applications</button><button data-admin="teams">Manage Teams</button><button data-admin="posts">Manage Posts</button></div><div id="adminContent"></div></section>
+    <footer>© 2026 Kamboh Cricket Tournament <span>Made for the love of cricket</span></footer>
+  </main>
+</div>
+<script src="app.js"></script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body></html>
